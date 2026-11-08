@@ -1,1 +1,602 @@
-<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=https://ibrahimelshafeidesigns-lab.github.io/brief/portfolio/"><title>Ibrahim Elshafei Designs</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>soundcraft - Free Open-Source Music Recording Software for Windows</title>
+<meta name="description" content="soundcraft is a free, open-source music recording application for Windows, rebuilt from scratch in Rust. Record, edit, mix, and export audio with a fast, lightweight digital audio workstation.">
+<meta name="keywords" content="soundcraft, free music recording software, open source DAW, Rust audio software, Windows recording app, multitrack recording, digital audio workstation, audio mixing software, home studio software, podcast recording">
+<meta name="author" content="soundcraft project">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7b2ff7">
+<link rel="canonical" href="https://github.com/singh1798/soundcraft">
+<meta property="og:type" content="website">
+<meta property="og:title" content="soundcraft - Free Open-Source Music Recording Software for Windows">
+<meta property="og:description" content="Record, edit, and mix audio on Windows with soundcraft, a free and open-source music recording application built in Rust.">
+<meta property="og:url" content="https://github.com/singh1798/soundcraft">
+<meta property="og:site_name" content="soundcraft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="soundcraft - Free Open-Source Music Recording Software for Windows">
+<meta name="twitter:description" content="A fast, free, open-source music recording application for Windows, built from scratch in Rust.">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f6fa;
+    background-image: radial-gradient(circle at 15% 10%, #ece9ff 0%, rgba(236, 233, 255, 0) 45%),
+                      radial-gradient(circle at 85% 0%, #e4f7f6 0%, rgba(228, 247, 246, 0) 45%);
+    background-repeat: no-repeat;
+    color: #23272f;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 22px 80px;
+  }
+  .sheet {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 44px 40px 52px;
+    box-shadow: 0 10px 30px rgba(28, 32, 51, 0.08),
+                0 2px 6px rgba(28, 32, 51, 0.05);
+    border: 1px solid #ecedf3;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    letter-spacing: -0.5px;
+    color: #171a21;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.42rem;
+    line-height: 1.35;
+    margin: 44px 0 14px;
+    color: #1c1f27;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px;
+    color: #2a2e38;
+    font-weight: 700;
+  }
+  p {
+    margin: 0 0 16px;
+  }
+  ul, ol {
+    margin: 0 0 18px;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+  strong {
+    color: #16181d;
+  }
+  .lead {
+    font-size: 1.1rem;
+    color: #454b57;
+    margin-bottom: 26px;
+  }
+  .btn-row {
+    margin: 30px 0 14px;
+    text-align: center;
+  }
+  .btn {
+    display: inline-block;
+    padding: 17px 40px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+    box-shadow: 0 10px 24px rgba(123, 47, 247, 0.32),
+                0 3px 8px rgba(241, 7, 163, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    letter-spacing: 0.2px;
+  }
+  .btn:hover,
+  .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(123, 47, 247, 0.38),
+                0 4px 10px rgba(241, 7, 163, 0.22);
+  }
+  .btn.secondary {
+    background: linear-gradient(135deg, #17c3b2 0%, #3a86ff 100%);
+    box-shadow: 0 10px 24px rgba(58, 134, 255, 0.3),
+                0 3px 8px rgba(23, 195, 178, 0.18);
+  }
+  .note {
+    text-align: center;
+    font-size: 0.94rem;
+    color: #6b7280;
+    margin: 0 0 8px;
+  }
+  .card {
+    background: #fafbff;
+    border: 1px solid #e8eaf4;
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 22px 0;
+    box-shadow: 0 3px 10px rgba(28, 32, 51, 0.04);
+  }
+  .card p:last-child,
+  .card ul:last-child,
+  .card ol:last-child {
+    margin-bottom: 0;
+  }
+  .highlight {
+    background: linear-gradient(135deg, #f3ecff 0%, #ffe9f6 100%);
+    border: 1px solid #e3d6ff;
+    border-radius: 14px;
+    padding: 20px 26px;
+    margin: 24px 0;
+    font-weight: 600;
+    color: #3b2a63;
+  }
+  a {
+    color: #6a2ce0;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(106, 44, 224, 0.3);
+  }
+  a:hover {
+    border-bottom-color: #6a2ce0;
+  }
+  .btn,
+  .btn:hover {
+    border-bottom: none;
+  }
+  footer {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid #ecedf3;
+    font-size: 0.9rem;
+    color: #7a808c;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    body {
+      font-size: 16px;
+    }
+    .page {
+      padding: 22px 12px 56px;
+    }
+    .sheet {
+      padding: 26px 20px 34px;
+      border-radius: 14px;
+    }
+    h1 {
+      font-size: 1.62rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 34px;
+    }
+    .btn {
+      display: block;
+      padding: 16px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sheet">
+
+    <h1>🎵 soundcraft - Professional Music Recording Made Simple</h1>
+
+    <p class="lead">soundcraft is a free, open-source music recording application for Windows. It was rebuilt from scratch in the Rust programming language to give musicians, podcasters, and home studio owners a fast, reliable place to record, edit, and mix audio — without subscriptions, license keys, or complicated setup.</p>
+
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/singh1798/soundcraft">Download soundcraft for Windows</a>
+    </div>
+    <p class="note">Free and open source. No account required.</p>
+
+    <h2>💡 What Is soundcraft?</h2>
+
+    <p>soundcraft is a complete recording studio for your computer. Think of it as a digital workspace where sound travels in, gets shaped the way you want, and comes out as a finished song, podcast episode, voice-over, or soundtrack.</p>
+
+    <p>The project is an open-source, clean-room reimplementation of Avid Pro Tools in pure Rust. In plain language, that means the creators studied how a professional studio program is supposed to behave and then built a brand-new version of that experience using modern, efficient technology — without copying anyone's code. The result is software that feels familiar to studio engineers but stays lightweight and approachable for everyday computer users.</p>
+
+    <p>Because it is open source, soundcraft is free to download, free to use, and free to keep. There are no trials that expire, no monthly fees, and no locked features. You get the whole toolset from the moment you launch it.</p>
+
+    <h3>Who is it for?</h3>
+
+    <ul>
+      <li><strong>Musicians</strong> who want to record guitar, vocals, or keyboards into separate tracks and blend them together.</li>
+      <li><strong>Podcasters</strong> who need to capture clear speech, remove unwanted noise, and export a clean episode file.</li>
+      <li><strong>Voice-over artists</strong> who record short reads and need precise cutting and volume control.</li>
+      <li><strong>Students and hobbyists</strong> who want to learn audio production on real software without spending money.</li>
+      <li><strong>Curious tinkerers</strong> who like open-source tools and want to see how a studio application works under the hood.</li>
+    </ul>
+
+    <h2>✨ Key Features</h2>
+
+    <p>Everything below is part of the standard experience. Nothing is hidden behind a paywall.</p>
+
+    <ul>
+      <li><strong>Multitrack recording.</strong> Capture multiple microphones or instruments at the same time, each on its own track, so you can adjust them independently later.</li>
+      <li><strong>Non-destructive editing.</strong> Cut, trim, and rearrange your audio freely. Your original recordings stay untouched until the moment you export.</li>
+      <li><strong>Mixing controls.</strong> Balance volume, adjust stereo placement, and shape tone with familiar channel controls that mirror a real mixing desk.</li>
+      <li><strong>Precise timeline.</strong> Zoom in on individual sound waves, place markers, and align takes to the exact moment you want.</li>
+      <li><strong>Low-latency monitoring.</strong> Hear yourself while you record so your performance stays in time and in tune.</li>
+      <li><strong>Session saving.</strong> Close the program and come back later — your project, tracks, and edits are still there.</li>
+      <li><strong>Flexible export.</strong> Render your finished work to a standard audio file you can share, upload, or burn to disc.</li>
+      <li><strong>Built in Rust.</strong> Rust is known for speed and stability, which translates into a responsive interface and fewer crashes during long sessions.</li>
+      <li><strong>Lightweight footprint.</strong> soundcraft is designed to run comfortably on ordinary home computers, not just high-end studio machines.</li>
+      <li><strong>Open and auditable.</strong> Anyone can inspect the source code, report issues, or suggest improvements.</li>
+    </ul>
+
+    <div class="highlight">
+      No installation wizard tricks, no bundled adware, no account sign-ups. Just the application.
+    </div>
+
+    <h2>🚀 Getting Started</h2>
+
+    <p>Getting soundcraft onto your Windows computer takes only a few minutes. You do not need to know anything about programming, terminals, or file paths. Follow the steps below in order and you will be up and running quickly.</p>
+
+    <div class="btn-row">
+      <a class="btn secondary" href="https://github.com/singh1798/soundcraft">Visit this link to download the application</a>
+    </div>
+
+    <ol>
+      <li><strong>Open the download page.</strong> Click the button above. It takes you to the official soundcraft project page, which is the only place you should ever download the software from.</li>
+      <li><strong>Find the newest version.</strong> The page lists the available versions in date order. The one at the top is the newest. Newer versions are almost always the better choice because they include fixes and improvements.</li>
+      <li><strong>Choose the Windows item.</strong> Look for the entry that mentions Windows in its name. Click it once to begin the download. Your browser will show progress in the corner of the window or in a small download bar.</li>
+      <li><strong>Wait for the download to finish.</strong> Depending on your internet speed, this may take anywhere from a few seconds to a couple of minutes. Do not close the browser window while the download is in progress.</li>
+      <li><strong>Open the downloaded file.</strong> When the download completes, your browser usually shows a small message with an "Open" or "Open file" option. If it does not, press the Windows key on your keyboard and type the name of the file into the search box, then click the result.</li>
+      <li><strong>Follow the on-screen prompts.</strong> Windows may ask for permission to run the file. Choose "Yes" so the application can start. If a blue warning appears, click "More info" and then "Run anyway" — this is standard behaviour for software that Windows has not seen before.</li>
+      <li><strong>Start recording.</strong> Once the application window opens, you are ready to begin. Your work is saved locally on your own computer at all times.</li>
+    </ol>
+
+    <p>If anything looks unfamiliar, do not worry. You cannot break anything by clicking around, and every step above can be repeated if you get interrupted halfway through.</p>
+
+    <h2>🖥️ System Requirements</h2>
+
+    <p>soundcraft is designed to run on ordinary modern Windows computers. The following guidance will help you confirm your machine is ready.</p>
+
+    <ul>
+      <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit edition.</li>
+      <li><strong>Processor:</strong> A dual-core processor from the last several years is enough to get started; a quad-core processor gives you more room for many tracks at once.</li>
+      <li><strong>Memory:</strong> 8 GB of RAM is comfortable for typical home recording. 16 GB or more is helpful if you work with long sessions and many simultaneous tracks.</li>
+      <li><strong>Free disk space:</strong> At least 2 GB for the application itself, plus extra room for your recordings. Audio files grow quickly, so a few gigabytes of free space is a good habit.</li>
+      <li><strong>Display:</strong> A screen resolution of<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>soundcraft - Free Open-Source Music Recording Software for Windows</title>
+<meta name="description" content="soundcraft is a free, open-source music recording application for Windows, rebuilt from scratch in Rust. Record, edit, mix, and export audio with a fast, lightweight digital audio workstation.">
+<meta name="keywords" content="soundcraft, free music recording software, open source DAW, Rust audio software, Windows recording app, multitrack recording, digital audio workstation, audio mixing software, home studio software, podcast recording">
+<meta name="author" content="soundcraft project">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7b2ff7">
+<link rel="canonical" href="https://github.com/singh1798/soundcraft">
+<meta property="og:type" content="website">
+<meta property="og:title" content="soundcraft - Free Open-Source Music Recording Software for Windows">
+<meta property="og:description" content="Record, edit, and mix audio on Windows with soundcraft, a free and open-source music recording application built in Rust.">
+<meta property="og:url" content="https://github.com/singh1798/soundcraft">
+<meta property="og:site_name" content="soundcraft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="soundcraft - Free Open-Source Music Recording Software for Windows">
+<meta name="twitter:description" content="A fast, free, open-source music recording application for Windows, built from scratch in Rust.">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f6fa;
+    background-image: radial-gradient(circle at 15% 10%, #ece9ff 0%, rgba(236, 233, 255, 0) 45%),
+                      radial-gradient(circle at 85% 0%, #e4f7f6 0%, rgba(228, 247, 246, 0) 45%);
+    background-repeat: no-repeat;
+    color: #23272f;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 22px 80px;
+  }
+  .sheet {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 44px 40px 52px;
+    box-shadow: 0 10px 30px rgba(28, 32, 51, 0.08),
+                0 2px 6px rgba(28, 32, 51, 0.05);
+    border: 1px solid #ecedf3;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    letter-spacing: -0.5px;
+    color: #171a21;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.42rem;
+    line-height: 1.35;
+    margin: 44px 0 14px;
+    color: #1c1f27;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px;
+    color: #2a2e38;
+    font-weight: 700;
+  }
+  p {
+    margin: 0 0 16px;
+  }
+  ul, ol {
+    margin: 0 0 18px;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+  strong {
+    color: #16181d;
+  }
+  .lead {
+    font-size: 1.1rem;
+    color: #454b57;
+    margin-bottom: 26px;
+  }
+  .btn-row {
+    margin: 30px 0 14px;
+    text-align: center;
+  }
+  .btn {
+    display: inline-block;
+    padding: 17px 40px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+    box-shadow: 0 10px 24px rgba(123, 47, 247, 0.32),
+                0 3px 8px rgba(241, 7, 163, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    letter-spacing: 0.2px;
+  }
+  .btn:hover,
+  .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(123, 47, 247, 0.38),
+                0 4px 10px rgba(241, 7, 163, 0.22);
+  }
+  .btn.secondary {
+    background: linear-gradient(135deg, #17c3b2 0%, #3a86ff 100%);
+    box-shadow: 0 10px 24px rgba(58, 134, 255, 0.3),
+                0 3px 8px rgba(23, 195, 178, 0.18);
+  }
+  .note {
+    text-align: center;
+    font-size: 0.94rem;
+    color: #6b7280;
+    margin: 0 0 8px;
+  }
+  .card {
+    background: #fafbff;
+    border: 1px solid #e8eaf4;
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 22px 0;
+    box-shadow: 0 3px 10px rgba(28, 32, 51, 0.04);
+  }
+  .card p:last-child,
+  .card ul:last-child,
+  .card ol:last-child {
+    margin-bottom: 0;
+  }
+  .highlight {
+    background: linear-gradient(135deg, #f3ecff 0%, #ffe9f6 100%);
+    border: 1px solid #e3d6ff;
+    border-radius: 14px;
+    padding: 20px 26px;
+    margin: 24px 0;
+    font-weight: 600;
+    color: #3b2a63;
+  }
+  a {
+    color: #6a2ce0;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(106, 44, 224, 0.3);
+  }
+  a:hover {
+    border-bottom-color: #6a2ce0;
+  }
+  .btn,
+  .btn:hover {
+    border-bottom: none;
+  }
+  footer {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid #ecedf3;
+    font-size: 0.9rem;
+    color: #7a808c;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    body {
+      font-size: 16px;
+    }
+    .page {
+      padding: 22px 12px 56px;
+    }
+    .sheet {
+      padding: 26px 20px 34px;
+      border-radius: 14px;
+    }
+    h1 {
+      font-size: 1.62rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 34px;
+    }
+    .btn {
+      display: block;
+      padding: 16px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sheet">
+
+    <h1>🎵 soundcraft - Professional Music Recording Made Simple</h1>
+
+    <p class="lead">soundcraft is a free, open-source music recording application for Windows. It was rebuilt from scratch in the Rust programming language to give musicians, podcasters, and home studio owners a fast, reliable place to record, edit, and mix audio — without subscriptions, license keys, or complicated setup.</p>
+
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/singh1798/soundcraft">Download soundcraft for Windows</a>
+    </div>
+    <p class="note">Free and open source. No account required.</p>
+
+    <h2>💡 What Is soundcraft?</h2>
+
+    <p>soundcraft is a complete recording studio for your computer. Think of it as a digital workspace where sound travels in, gets shaped the way you want, and comes out as a finished song, podcast episode, voice-over, or soundtrack.</p>
+
+    <p>The project is an open-source, clean-room reimplementation of Avid Pro Tools in pure Rust. In plain language, that means the creators studied how a professional studio program is supposed to behave and then built a brand-new version of that experience using modern, efficient technology — without copying anyone's code. The result is software that feels familiar to studio engineers but stays lightweight and approachable for everyday computer users.</p>
+
+    <p>Because it is open source, soundcraft is free to download, free to use, and free to keep. There are no trials that expire, no monthly fees, and no locked features. You get the whole toolset from the moment you launch it.</p>
+
+    <h3>Who is it for?</h3>
+
+    <ul>
+      <li><strong>Musicians</strong> who want to record guitar, vocals, or keyboards into separate tracks and blend them together.</li>
+      <li><strong>Podcasters</strong> who need to capture clear speech, remove unwanted noise, and export a clean episode file.</li>
+      <li><strong>Voice-over artists</strong> who record short reads and need precise cutting and volume control.</li>
+      <li><strong>Students and hobbyists</strong> who want to learn audio production on real software without spending money.</li>
+      <li><strong>Curious tinkerers</strong> who like open-source tools and want to see how a studio application works under the hood.</li>
+    </ul>
+
+    <h2>✨ Key Features</h2>
+
+    <p>Everything below is part of the standard experience. Nothing is hidden behind a paywall.</p>
+
+    <ul>
+      <li><strong>Multitrack recording.</strong> Capture multiple microphones or instruments at the same time, each on its own track, so you can adjust them independently later.</li>
+      <li><strong>Non-destructive editing.</strong> Cut, trim, and rearrange your audio freely. Your original recordings stay untouched until the moment you export.</li>
+      <li><strong>Mixing controls.</strong> Balance volume, adjust stereo placement, and shape tone with familiar channel controls that mirror a real mixing desk.</li>
+      <li><strong>Precise timeline.</strong> Zoom in on individual sound waves, place markers, and align takes to the exact moment you want.</li>
+      <li><strong>Low-latency monitoring.</strong> Hear yourself while you record so your performance stays in time and in tune.</li>
+      <li><strong>Session saving.</strong> Close the program and come back later — your project, tracks, and edits are still there.</li>
+      <li><strong>Flexible export.</strong> Render your finished work to a standard audio file you can share, upload, or burn to disc.</li>
+      <li><strong>Built in Rust.</strong> Rust is known for speed and stability, which translates into a responsive interface and fewer crashes during long sessions.</li>
+      <li><strong>Lightweight footprint.</strong> soundcraft is designed to run comfortably on ordinary home computers, not just high-end studio machines.</li>
+      <li><strong>Open and auditable.</strong> Anyone can inspect the source code, report issues, or suggest improvements.</li>
+    </ul>
+
+    <div class="highlight">
+      No installation wizard tricks, no bundled adware, no account sign-ups. Just the application.
+    </div>
+
+    <h2>🚀 Getting Started</h2>
+
+    <p>Getting soundcraft onto your Windows computer takes only a few minutes. You do not need to know anything about programming, terminals, or file paths. Follow the steps below in order and you will be up and running quickly.</p>
+
+    <div class="btn-row">
+      <a class="btn secondary" href="https://github.com/singh1798/soundcraft">Visit this link to download the application</a>
+    </div>
+
+    <ol>
+      <li><strong>Open the download page.</strong> Click the button above. It takes you to the official soundcraft project page, which is the only place you should ever download the software from.</li>
+      <li><strong>Find the newest version.</strong> The page lists the available versions in date order. The one at the top is the newest. Newer versions are almost always the better choice because they include fixes and improvements.</li>
+      <li><strong>Choose the Windows item.</strong> Look for the entry that mentions Windows in its name. Click it once to begin the download. Your browser will show progress in the corner of the window or in a small download bar.</li>
+      <li><strong>Wait for the download to finish.</strong> Depending on your internet speed, this may take anywhere from a few seconds to a couple of minutes. Do not close the browser window while the download is in progress.</li>
+      <li><strong>Open the downloaded file.</strong> When the download completes, your browser usually shows a small message with an "Open" or "Open file" option. If it does not, press the Windows key on your keyboard and type the name of the file into the search box, then click the result.</li>
+      <li><strong>Follow the on-screen prompts.</strong> Windows may ask for permission to run the file. Choose "Yes" so the application can start. If a blue warning appears, click "More info" and then "Run anyway" — this is standard behaviour for software that Windows has not seen before.</li>
+      <li><strong>Start recording.</strong> Once the application window opens, you are ready to begin. Your work is saved locally on your own computer at all times.</li>
+    </ol>
+
+    <p>If anything looks unfamiliar, do not worry. You cannot break anything by clicking around, and every step above can be repeated if you get interrupted halfway through.</p>
+
+    <h2>🖥️ System Requirements</h2>
+
+    <p>soundcraft is designed to run on ordinary modern Windows computers. The following guidance will help you confirm your machine is ready.</p>
+
+    <ul>
+      <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit edition.</li>
+      <li><strong>Processor:</strong> A dual-core processor from the last several years is enough to get started; a quad-core processor gives you more room for many tracks at once.</li>
+      <li><strong>Memory:</strong> 8 GB of RAM is comfortable for typical home recording. 16 GB or more is helpful if you work with long sessions and many simultaneous tracks.</li>
+      <li><strong>Free disk space:</strong> At least 2 GB for the application itself, plus extra room for your recordings. Audio files grow quickly, so a few gigabytes of free space is a good habit.</li>
+      <li><strong>Display:</strong> A screen resolution of 1280 by 720 or higher keeps the layout comfortable. Larger displays make it easier to see more tracks at once.</li>
+      <li><strong>Audio device:</strong> Any built-in sound card, USB microphone, or audio interface that Windows recognizes will work. For best results, use an audio interface with its own microphone input.</li>
+      <li><strong>Permissions:</strong> You need to be able to download files and run applications on your own computer. Standard user accounts usually work fine.</li>
+    </ul>
+
+    <h2>🛠️ Troubleshooting</h2>
+
+    <p>Most first-time issues are quick to solve. Here are the common situations and what to do about them.</p>
+
+    <h3>The download does not start</h3>
+    <p>Refresh the page and try again. If your browser blocks the download, look for a small icon or message near the address bar and allow the download to continue. Some browsers ask for confirmation before opening files from the internet.</p>
+
+    <h3>Windows shows a warning when I open the file</h3>
+    <p>Windows protects you from unknown software by showing a warning the first time you run a new application. Click "More info" and then "Run anyway" to continue. This is expected for open-source tools that are distributed outside large app stores.</p>
+
+    <h3>No sound comes out</h3>
+    <p>Check that your speakers or headphones are connected and selected as the default playback device in Windows. Also confirm that the correct audio device is chosen inside the application's audio settings. If you are using a USB microphone, try unplugging it and plugging it back in.</p>
+
+    <h3>The application feels slow</h3>
+    <p>Close other programs that use a lot of memory, especially web browsers with many tabs open. Reduce the number of tracks playing at once, or lower the recording quality setting if one is available. Keeping at least 10 percent of your disk free also helps performance.</p>
+
+    <h3>My recording is too quiet or too loud</h3>
+    <p>Adjust the input level before recording so the loudest parts stay below the maximum. In most setups, you want the meter to reach a healthy level but never touch the very top. You can also change the track volume after recording without affecting the original file.</p>
+
+    <h2>🌱 Why Open Source Matters</h2>
+
+    <p>Open-source software is built in public. Anyone can read the code, report a problem, or suggest a new feature. That transparency builds trust: you can see exactly what the application does, and you are never locked into one company's decisions.</p>
+
+    <p>For soundcraft, open source also means the project can grow through contributions from musicians, audio engineers, and software developers around the world. If you find a bug, you can report it. If you have an idea, you can share it. If you are a programmer, you can help improve the code.</p>
+
+    <p>The application itself remains free. There is no paid tier, no advertising, and no data collection. Your recordings belong to you and stay on your computer.</p>
+
+    <h2>📥 Download soundcraft</h2>
+
+    <p>Ready to begin? Use the link below to reach the official project page and download the application for Windows.</p>
+
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/singh1798/soundcraft">Visit this link to download the application</a>
+    </div>
+
+    <p class="note">Official project page: github.com/singh1798/soundcraft</p>
+
+    <footer>
+      soundcraft is free, open-source software for Windows. Record, edit, mix, and export audio on your own computer.
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
